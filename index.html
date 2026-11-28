@@ -4,6 +4,50 @@
 <title>Balizas de la ría de Vigo</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101d22;color:#edf4f1} body{margin:auto;max-width:1060px;padding:18px} h1{font-size:clamp(1.45rem,4vw,2.4rem);margin:0 0 16px} h2{font-size:1.2rem;margin:8px 0} button,select,input{font:inherit;color:inherit;background:#20363f;border:1px solid #527077;border-radius:10px;padding:10px 13px} button{cursor:pointer;min-height:44px} button:hover{background:#31505a} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffda84;outline-offset:2px} .primary{background:#8fe1c1;color:#112923;border-color:#8fe1c1;font-weight:750}.primary:hover{background:#b3f0d9} .panel{background:#182a31;border:1px solid #37525b;border-radius:16px;padding:16px;margin-bottom:12px} form{display:flex;gap:10px;flex-wrap:wrap;align-items:end} label{display:grid;gap:5px} .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .score{justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}.score span{background:#243c44;border-radius:9px;padding:6px 8px}.ok{color:#9be7bb}.nok{color:#ffb4ae} #view{position:relative;width:100%;height:clamp(250px,57dvh,715px);overflow:hidden;background:#203239;border-radius:12px;touch-action:none;cursor:grab;user-select:none} #map{position:absolute;width:1149px;height:829px;transform-origin:0 0;pointer-events:none} #map img{display:block;width:100%;height:100%} .mask{position:absolute;background:#b7c7ce;border-radius:2px}.pin{position:absolute;transform:translate(-50%,-50%);padding:0;min-height:0;width:min(var(--point),var(--spacing));height:min(var(--point),var(--spacing));border:2px solid #fff;border-radius:50%;background:#284049;pointer-events:auto;cursor:pointer}.pin[aria-disabled=true]{pointer-events:none}.pin.target,.pin.target:hover{background:#ffd26d;outline:3px solid #172c32}.pin.wrong{background:#b73f33;outline:2px solid #fff}.pin.correction{z-index:2;width:calc(22px / var(--scale));height:calc(20px / var(--scale));background:#ffda45;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%);transform:translate(-50%,-100%)} .cards .wrong,.wrong-answer{background:#802e29;border-color:#ffb4ae;color:#fff} .pin.right{background:#257a49;outline:2px solid #fff}.tools{display:flex;gap:5px;margin:8px 0}.tools button{min-width:44px}.tools button:last-child{min-width:0}.cards{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:4px}.cards button{padding:7px 10px}.actions{margin-top:12px} #msg{margin:8px 0} #typed input{width:min(100%,300px)} [hidden]{display:none!important} .note{color:#b4c8c9;font-size:.85rem;margin:10px 0 0}
+@media (max-width: 600px) {
+  body:has(#game:not([hidden])) {
+    height: 100dvh;
+    padding: 4px 6px;
+    overflow: hidden;
+  }
+
+  main:has(#game:not([hidden])),
+  #game:not([hidden]),
+  #game > .panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+
+  main:has(#game:not([hidden])) { height: 100%; }
+  main:has(#game:not([hidden])) h1 { margin: 0 0 4px; }
+
+  #game > .panel { padding: 6px; margin: 0; }
+  #game h2 { margin: 4px 0; }
+  #msg { margin: 2px 0 4px; }
+
+  #view { flex: 0 0 43dvh; }
+  .tools { margin: 3px 0; }
+  .tools button,
+  #game .actions button { min-height: 34px; padding: 4px 8px; }
+
+  #cards {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    align-content: start;
+    gap: 4px;
+    padding: 2px 0;
+  }
+
+  #cards button { min-height: 34px; padding: 4px 8px; }
+  #game .actions { margin-top: 4px; }
+  #record { margin: 4px 0 0; }
+  #record:empty { display: none; }
+}
 </style>
 </head><body><main>
 <h1>Balizas de la ría de Vigo</h1>
