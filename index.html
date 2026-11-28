@@ -64,6 +64,14 @@
   -webkit-text-stroke: calc(1.5px / var(--scale, 1)) #172c32;
   pointer-events: none;
 }
+#cards .solved {
+  background: #205d42;
+  border-color: #8fe1c1;
+  color: #fff;
+  opacity: 1;
+}
+
+  
 </style>
 </head><body><main>
 <h1>Balizas de la ría de Vigo</h1>
@@ -174,13 +182,14 @@ function answer(value){
   const id=targetId();
   const correct=typeof value==='number'?id===value:normalize(value)===normalize(entries[id].name);
   game.answers.push({id,correct,chosen:typeof value==='number'?value:null});
+  if (!correct) game.order.push(id);
   game.feedback=true;
   if(game.answers.length===game.order.length){
     game.time=ms();
     runningSince=null;
     game.finished=true;
     if(!game.review){
-      const result={ok:game.answers.filter(a=>a.correct).length,time:game.time,total:game.order.length};
+      const result={ok:game.answers.filter(a=>a.correct).length,time:game.time,total:new Set(game.order).size};
       const key=recordKey(game.config),old=records[key];
       if(!old||result.ok>old.ok||(result.ok===old.ok&&result.time<old.time)) records[key]=result;
     }
@@ -234,7 +243,8 @@ function render(){
   const ok=game.answers.filter(a=>a.correct).length;
   $('ok').textContent='OK '+ok;
   $('nok').textContent='NOK '+(game.answers.length-ok);
-  $('progress').textContent=game.answers.length+'/'+game.order.length+' jugadas';
+  const total = new Set(game.order).size;
+  $('progress').textContent = ok + '/' + total + ' acertadas';
   updateClock();
   $('question').textContent=game.finished?'Partida terminada':locate?'Localiza '+current.name:'Identifica la baliza resaltada';
   $('msg').hidden=!last;
@@ -248,15 +258,18 @@ function render(){
   $('cards').hidden=locate||game.config.method!=='cards'||(!active&&!game.feedback);
   if(!$('cards').hidden){
     const solved=new Set(game.answers.filter(answer=>answer.correct).map(answer=>answer.id));
-    const names=game.order.filter(choice=>!solved.has(choice))
+    const missed = new Set(game.answers.filter(a => !a.correct).map(a => a.id));
+    const names = [...new Set(game.order)]
       .sort((a,b)=>entries[a].name.localeCompare(entries[b].name,'es'));
     const scroll=$('cards').scrollTop;
     $('cards').replaceChildren(...names.map(choice=>{
       const button=document.createElement('button');
       button.type='button';
       button.textContent=entries[choice].name;
-      button.disabled=!active;
-      if(game.feedback&&!last.correct&&choice===last.chosen)button.className='wrong';
+      button.disabled = !active || solved.has(choice);
+        button.className = solved.has(choice) ? 'solved'
+        : missed.has(choice) || (game.feedback && !last.correct && choice === last.chosen)
+        ? 'wrong' : '';
       button.onclick=()=>answer(choice);
       return button;
     }));
