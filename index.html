@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://balizas-ria-de-vigo.otonitodetamagos.chatgpt.site/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balizas de la ría de Vigo</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101d22;color:#edf4f1} body{margin:auto;max-width:1060px;padding:18px} h1{font-size:clamp(1.45rem,4vw,2.4rem);margin:0 0 16px} h2{font-size:1.2rem;margin:8px 0} button,select,input{font:inherit;color:inherit;background:#20363f;border:1px solid #527077;border-radius:10px;padding:10px 13px} button{cursor:pointer;min-height:44px} button:hover{background:#31505a} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffda84;outline-offset:2px} .primary{background:#8fe1c1;color:#112923;border-color:#8fe1c1;font-weight:750}.primary:hover{background:#b3f0d9} .panel{background:#182a31;border:1px solid #37525b;border-radius:16px;padding:16px;margin-bottom:12px} form{display:flex;gap:10px;flex-wrap:wrap;align-items:end} label{display:grid;gap:5px} .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .score{justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}.score span{background:#243c44;border-radius:9px;padding:6px 8px}.ok{color:#9be7bb}.nok{color:#ffb4ae} #view{position:relative;width:100%;height:clamp(250px,57dvh,715px);overflow:hidden;background:#203239;border-radius:12px;touch-action:none;cursor:grab;user-select:none} #map{position:absolute;width:1149px;height:829px;transform-origin:0 0;pointer-events:none} #map img{display:block;width:100%;height:100%} .mask{position:absolute;background:#b7c7ce;border-radius:2px}.pin{position:absolute;transform:translate(-50%,-50%);padding:0;min-height:0;width:min(var(--point),var(--spacing));height:min(var(--point),var(--spacing));border:2px solid #fff;border-radius:50%;background:#284049;pointer-events:auto;cursor:pointer}.pin[aria-disabled=true]{pointer-events:none}.pin.target,.pin.target:hover{background:#ffd26d;outline:3px solid #172c32}.pin.wrong{background:#b73f33;outline:2px solid #fff}.pin.correction{z-index:2;width:calc(22px / var(--scale));height:calc(20px / var(--scale));background:#ffda45;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%);transform:translate(-50%,-100%)} .cards .wrong,.wrong-answer{background:#802e29;border-color:#ffb4ae;color:#fff} .pin.right{background:#257a49;outline:2px solid #fff}.tools{display:flex;gap:5px;margin:8px 0}.tools button{min-width:44px}.tools button:last-child{min-width:0}.cards{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:4px}.cards button{padding:7px 10px}.actions{margin-top:12px} #msg{margin:8px 0} #typed input{width:min(100%,300px)} [hidden]{display:none!important} .note{color:#b4c8c9;font-size:.85rem;margin:10px 0 0}
+</style>
+</head><body><main>
+<h1>Balizas de la ría de Vigo</h1>
+<section id="setup" class="panel" hidden="">
+<form id="settings">
+<label>Balizas<select id="group"><option value="pink">Resaltadas en rosa</option><option value="all">Todas las balizas</option></select></label>
+<label>Modo de juego<select id="mode"><option value="identify">Identificar una baliza</option><option value="locate">Localizar una baliza</option></select></label>
+<label id="methodLabel">Cómo responder<select id="method"><option value="cards">Elegir una tarjeta</option><option value="type">Teclear el nombre</option></select></label>
+<button class="primary">Empezar</button>
+<button type="button" id="resume">Continuar partida</button>
+</form>
+</section>
+<section id="game">
+<div class="panel">
+<div class="row score"><span id="ok" class="ok">OK 0</span><span id="nok" class="nok">NOK 0</span><span id="progress">0/9 jugadas</span><span id="clock" aria-label="Tiempo transcurrido">⏱ 02:18</span></div>
+<h2 id="question">Identifica la baliza resaltada</h2>
+<p id="msg" role="status" hidden="" class="nok"></p>
+<div id="view" aria-label="Mapa interactivo"><div id="map" style="transform: translate(118.699px, 0px) scale(0.655006); --scale: 0.6550060313630881; --point: 22px;"><img draggable="false" alt="Mapa de balizamiento de la ría de Vigo" src="./Balizas de la ría de Vigo_files/mapa.png"><div class="mask" style="left: 302px; top: 323px; width: 46px; height: 19px;"></div><button type="button" class="pin" aria-label="Baliza 1" hidden="" tabindex="-1" aria-disabled="true" style="left: 294px; top: 333px; --spacing: 18.60107523773827px;"></button><div class="mask" style="left: 365px; top: 330px; width: 46px; height: 18px;"></div><button type="button" class="pin" aria-label="Baliza 2" hidden="" tabindex="-1" aria-disabled="true" style="left: 382px; top: 327px; --spacing: 88.20430828479978px;"></button><div class="mask" style="left: 481px; top: 340px; width: 49px; height: 15px;"></div><button type="button" class="pin" aria-label="Baliza 3" hidden="" tabindex="-1" aria-disabled="true" style="left: 487px; top: 338px; --spacing: 38.897300677553446px;"></button><div class="mask" style="left: 520px; top: 312px; width: 57px; height: 16px;"></div><button type="button" class="pin target" aria-label="Baliza 4" tabindex="-1" aria-disabled="true" style="left: 514px; top: 310px; --spacing: 38.897300677553446px;"></button><div class="mask" style="left: 566px; top: 288px; width: 42px; height: 18px;"></div><button type="button" class="pin" aria-label="Baliza 5" hidden="" tabindex="-1" aria-disabled="true" style="left: 562px; top: 295px; --spacing: 50.28916384272063px;"></button><div class="mask" style="left: 613px; top: 271px; width: 61px; height: 18px;"></div><button type="button" class="pin" aria-label="Baliza 6" hidden="" tabindex="-1" aria-disabled="true" style="left: 611px; top: 282px; --spacing: 46.09772228646443px;"></button><div class="mask" style="left: 766px; top: 221px; width: 39px; height: 18px;"></div><button type="button" class="pin" aria-label="Baliza 7" hidden="" tabindex="-1" aria-disabled="true" style="left: 759px; top: 232px; --spacing: 32.449961479175904px;"></button><div class="mask" style="left: 478px; top: 389px; width: 35px; height: 14px;"></div><button type="button" class="pin" aria-label="Baliza 8" hidden="" tabindex="-1" aria-disabled="true" style="left: 514px; top: 403px; --spacing: 36.878177829171555px;"></button><div class="mask" style="left: 437px; top: 477px; width: 53px; height: 14px;"></div><button type="button" class="pin" aria-label="Baliza 9" hidden="" tabindex="-1" aria-disabled="true" style="left: 435px; top: 488px; --spacing: 80.60397012554654px;"></button><div class="mask" style="left: 173px; top: 314px; width: 51px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 10" hidden="" tabindex="-1" aria-disabled="true" style="left: 169px; top: 325px; --spacing: 82px;"></button><div class="mask" style="left: 189px; top: 397px; width: 54px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 11" hidden="" tabindex="-1" aria-disabled="true" style="left: 187px; top: 405px; --spacing: 55.7584074378026px;"></button><div class="mask" style="left: 82px; top: 431px; width: 52px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 12" hidden="" tabindex="-1" aria-disabled="true" style="left: 139px; top: 450px; --spacing: 18.110770276274835px;"></button><div class="mask" style="left: 153px; top: 457px; width: 58px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 13" hidden="" tabindex="-1" aria-disabled="true" style="left: 157px; top: 452px; --spacing: 18.110770276274835px;"></button><div class="mask" style="left: 195px; top: 523px; width: 52px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 14" hidden="" tabindex="-1" aria-disabled="true" style="left: 191px; top: 518px; --spacing: 74.24284477308234px;"></button><div class="mask" style="left: 145px; top: 570px; width: 34px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 15" hidden="" tabindex="-1" aria-disabled="true" style="left: 135px; top: 567px; --spacing: 74.41102068914255px;"></button><div class="mask" style="left: 231px; top: 278px; width: 48px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 16" hidden="" tabindex="-1" aria-disabled="true" style="left: 264px; top: 296px; --spacing: 15.132745950421555px;"></button><div class="mask" style="left: 223px; top: 322px; width: 65px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 17" hidden="" tabindex="-1" aria-disabled="true" style="left: 266px; top: 311px; --spacing: 15.132745950421555px;"></button><div class="mask" style="left: 287px; top: 305px; width: 62px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 18" hidden="" tabindex="-1" aria-disabled="true" style="left: 283px; top: 318px; --spacing: 18.38477631085024px;"></button><div class="mask" style="left: 506px; top: 251px; width: 36px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 19" hidden="" tabindex="-1" aria-disabled="true" style="left: 497px; top: 267px; --spacing: 46.238512086787566px;"></button><div class="mask" style="left: 636px; top: 253px; width: 29px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 20" hidden="" tabindex="-1" aria-disabled="true" style="left: 641px; top: 247px; --spacing: 24.73863375370596px;"></button><div class="mask" style="left: 651px; top: 213px; width: 34px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 21" hidden="" tabindex="-1" aria-disabled="true" style="left: 647px; top: 223px; --spacing: 24.73863375370596px;"></button><div class="mask" style="left: 690px; top: 184px; width: 22px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 22" hidden="" tabindex="-1" aria-disabled="true" style="left: 683px; top: 195px; --spacing: 45.60701700396552px;"></button><div class="mask" style="left: 735px; top: 203px; width: 26px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 23" hidden="" tabindex="-1" aria-disabled="true" style="left: 732px; top: 214px; --spacing: 32.449961479175904px;"></button><div class="mask" style="left: 782px; top: 198px; width: 40px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 24" hidden="" tabindex="-1" aria-disabled="true" style="left: 799px; top: 196px; --spacing: 50.695167422546305px;"></button><div class="mask" style="left: 708px; top: 246px; width: 26px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 25" hidden="" tabindex="-1" aria-disabled="true" style="left: 737px; top: 261px; --spacing: 26.248809496813376px;"></button><div class="mask" style="left: 698px; top: 295px; width: 34px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 26" hidden="" tabindex="-1" aria-disabled="true" style="left: 745px; top: 286px; --spacing: 17.46424919657298px;"></button><div class="mask" style="left: 766px; top: 272px; width: 31px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 27" hidden="" tabindex="-1" aria-disabled="true" style="left: 762px; top: 282px; --spacing: 17.46424919657298px;"></button><div class="mask" style="left: 760px; top: 245px; width: 44px; height: 20px;"></div><button type="button" class="pin" aria-label="Baliza 28" hidden="" tabindex="-1" aria-disabled="true" style="left: 803px; top: 261px; --spacing: 18.35755975068582px;"></button><div class="mask" style="left: 819px; top: 236px; width: 63px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 29" hidden="" tabindex="-1" aria-disabled="true" style="left: 812px; top: 245px; --spacing: 18.35755975068582px;"></button><div class="mask" style="left: 866px; top: 188px; width: 73px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 30" hidden="" tabindex="-1" aria-disabled="true" style="left: 873px; top: 182px; --spacing: 75.31268153505091px;"></button><div class="mask" style="left: 981px; top: 140px; width: 46px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 31" hidden="" tabindex="-1" aria-disabled="true" style="left: 975px; top: 150px; --spacing: 106.90182411914215px;"></button><div class="mask" style="left: 826px; top: 35px; width: 91px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 32" hidden="" tabindex="-1" aria-disabled="true" style="left: 882px; top: 53px; --spacing: 16.278820596099706px;"></button><div class="mask" style="left: 914px; top: 63px; width: 73px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 33" hidden="" tabindex="-1" aria-disabled="true" style="left: 885px; top: 69px; --spacing: 16.278820596099706px;"></button><div class="mask" style="left: 842px; top: 104px; width: 78px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 34" hidden="" tabindex="-1" aria-disabled="true" style="left: 862px; top: 98px; --spacing: 37.013511046643494px;"></button><div class="mask" style="left: 495px; top: 418px; width: 58px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 35" hidden="" tabindex="-1" aria-disabled="true" style="left: 550px; top: 411px; --spacing: 36.878177829171555px;"></button><div class="mask" style="left: 394px; top: 545px; width: 45px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 36" hidden="" tabindex="-1" aria-disabled="true" style="left: 419px; top: 567px; --spacing: 80.60397012554654px;"></button><div class="mask" style="left: 206px; top: 656px; width: 42px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 37" hidden="" tabindex="-1" aria-disabled="true" style="left: 199px; top: 665px; --spacing: 36.400549446402586px;"></button><div class="mask" style="left: 280px; top: 654px; width: 62px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 38" hidden="" tabindex="-1" aria-disabled="true" style="left: 317px; top: 671px; --spacing: 65.76473218982952px;"></button><div class="mask" style="left: 189px; top: 693px; width: 54px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 39" hidden="" tabindex="-1" aria-disabled="true" style="left: 228px; top: 687px; --spacing: 30.01666203960727px;"></button><div class="mask" style="left: 235px; top: 718px; width: 43px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 40" hidden="" tabindex="-1" aria-disabled="true" style="left: 227px; top: 717px; --spacing: 30.01666203960727px;"></button><div class="mask" style="left: 388px; top: 702px; width: 31px; height: 13px;"></div><button type="button" class="pin" aria-label="Baliza 41" hidden="" tabindex="-1" aria-disabled="true" style="left: 375px; top: 702px; --spacing: 31.240998703626623px;"></button><div class="mask" style="left: 349px; top: 732px; width: 43px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 42" hidden="" tabindex="-1" aria-disabled="true" style="left: 355px; top: 726px; --spacing: 31.240998703626623px;"></button><div class="mask" style="left: 760px; top: 473px; width: 35px; height: 10px;"></div><button type="button" class="pin" aria-label="Baliza 43" hidden="" tabindex="-1" aria-disabled="true" style="left: 796px; top: 484px; --spacing: 127.5774274705365px;"></button><div class="mask" style="left: 902px; top: 440px; width: 28px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 44" hidden="" tabindex="-1" aria-disabled="true" style="left: 920px; top: 454px; --spacing: 71.42128534267637px;"></button><div class="mask" style="left: 921px; top: 391px; width: 42px; height: 11px;"></div><button type="button" class="pin" aria-label="Baliza 45" hidden="" tabindex="-1" aria-disabled="true" style="left: 970px; top: 403px; --spacing: 71.42128534267637px;"></button><div class="mask" style="left: 1043px; top: 316px; width: 55px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 46" hidden="" tabindex="-1" aria-disabled="true" style="left: 1054px; top: 333px; --spacing: 19.1049731745428px;"></button><div class="mask" style="left: 1054px; top: 359px; width: 32px; height: 12px;"></div><button type="button" class="pin" aria-label="Baliza 47" hidden="" tabindex="-1" aria-disabled="true" style="left: 1052px; top: 352px; --spacing: 19.1049731745428px;"></button></div></div>
+<div class="tools"><button id="plus" aria-label="Ampliar mapa">+</button><button id="minus" aria-label="Reducir mapa">−</button><button id="fit">Ver mapa completo</button></div>
+<div id="cards" class="cards"><button type="button">Bondaña</button><button type="button">Borneira</button><button type="button">Con de Pego</button><button type="button">Lousal</button><button type="button">Rodeira</button><button type="button">Salaíño</button><button type="button">Salgueirón</button><button type="button">Sobrido</button><button type="button">Tofiño</button></div>
+<form id="typed" hidden=""><input id="nameEntry" aria-label="Nombre de la baliza" placeholder="Nombre de la baliza" autocomplete="off" spellcheck="false" required=""><button class="primary">Comprobar</button></form>
+<div class="row actions"><button id="review" class="primary" hidden="">Repasar los fallos</button><button id="restart">Volver a empezar</button><button id="options">Cambiar configuración</button></div>
+<p id="record" class="note"></p>
+</div>
+</section>
+<p id="storage" class="note" role="status" hidden="">El navegador no permite guardar esta partida. Puedes jugar mientras mantengas abierta la página.</p>
+</main>
+<script>
+'use strict';
+// Coordenadas en píxeles del mapa original. El rectángulo cubre el nombre impreso.
+const entries = [
+ ['Sobrido',294,333,302,323,46,19,1], ['Salaíño',382,327,365,330,46,18,1],
+ ['Borneira',487,338,481,340,49,15,1], ['Salgueirón',514,310,520,312,57,16,1],
+ ['Rodeira',562,295,566,288,42,18,1], ['Con de Pego',611,282,613,271,61,18,1],
+ ['Lousal',759,232,766,221,39,18,1], ['Tofiño',514,403,478,389,35,14,1],
+ ['Bondaña',435,488,437,477,53,14,1],
+ ['Monteagudo',169,325,173,314,51,13], ['Pedra Borrón',187,405,189,397,54,12],
+ ['Monte Faro',139,450,82,431,52,11], ['Punta Canabal',157,452,153,457,58,13],
+ ['Cabo Vicos',191,518,195,523,52,12], ['Boeiro',135,567,145,570,34,12],
+ ['Cabo Home',264,296,231,278,48,12], ['Punta Robaleira',266,311,223,322,65,13],
+ ['Punta Sobrido',283,318,287,305,62,13],
+ ['Cangas',497,267,506,251,36,13], ['O Con',641,247,636,253,29,12],
+ ['Moaña',647,223,651,213,34,13],
+ ['Moa',683,195,690,184,22,11], ['Latón',732,214,735,203,26,11],
+ ['Domaio',799,196,782,198,40,13], ['Lagoa',737,261,708,246,26,11],
+ ['A Guía',745,286,698,295,34,11], ['E.T.E.A.',762,282,766,272,31,12],
+ ['Baixo Castrexón',803,261,760,245,44,20], ['Baixo da Meda',812,245,819,236,63,11],
+ ['Cargadero mineral',873,182,866,188,73,12], ['Cesantes',975,150,981,140,46,12],
+ ['Santa Cristina de Cobres',882,53,826,35,91,13], ['Illote Don Pedro',885,69,914,63,73,12],
+ ['San Adrián de Cobres',862,98,842,104,78,12],
+ ['Museo do Mar',550,411,495,418,58,12], ['Cabo Estai',419,567,394,545,45,12],
+ ['La Negra',199,665,206,656,42,11], ['Punta Lameda',317,671,280,654,62,12],
+ ['Serralleiras',228,687,189,693,54,12], ['Carallóns',227,717,235,718,43,13],
+ ['Panxón',375,702,388,702,31,13], ['San Xoán',355,726,349,732,43,12],
+ ['Transbord.',796,484,760,473,35,10], ['Berbés',920,454,902,440,28,12],
+ ['Trasatlánt.',970,403,921,391,42,11], ['Pedra da Lagoa',1054,333,1043,316,55,12],
+ ['Guixar',1052,352,1054,359,32,12]
+].map(([name,x,y,left,top,w,h,pink])=>({name,x,y,left,top,w,h,pink}));
+const $=id=>document.getElementById(id);
+const key='balizas-ria-vigo-v1';
+let saved={};
+try { saved=JSON.parse(localStorage.getItem(key))||{}; } catch {}
+let game=saved.game||null, prefs=saved.prefs||{group:'pink',mode:'identify',method:'cards'};
+const records=saved.records||{};
+let playing=Boolean(game), runningSince=null, feedbackTimer;
+const view=$('view'),map=$('map');
+let scale=1,minScale=1,offsetX=0,offsetY=0, hasFit=false;
+const pinNodes=[];
+const originalIds=config=>entries.flatMap((entry,id)=>config.group==='all'||entry.pink?[id]:[]);
+const ms=()=>game ? game.time+(runningSince===null?0:performance.now()-runningSince):0;
+function persist(){
+  try { localStorage.setItem(key,JSON.stringify({prefs,records,game:game?{...game,time:ms()}:null})); }
+  catch { $('storage').hidden=false; }
+}
+function clockState(){
+  const shouldRun=playing&&game&&!game.finished&&!document.hidden;
+  if(shouldRun&&runningSince===null) runningSince=performance.now();
+  if(!shouldRun&&runningSince!==null){game.time=ms();runningSince=null;}
+  updateClock();
+}
+function formatTime(value){
+  const seconds=Math.floor(value/1000);
+  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function updateClock(){ $('clock').textContent='⏱ '+formatTime(ms()); }
+function shuffle(ids){
+  const order=ids.slice();
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  return order;
+}
+function start(config,ids=originalIds(config),review=false){
+  runningSince=null;
+  game={config:{...config},order:shuffle(ids),answers:[],feedback:false,finished:false,time:0,review};
+  playing=true;
+  clockState();
+  render();
+  fit();
+  persist();
+}
+const recordKey=config=>[config.group,config.mode,config.mode==='identify'?config.method:'map'].join('/');
+const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,'');
+const targetId=()=>game.order[game.answers.length-(game.feedback?1:0)];
+function answer(value){
+  if(!playing||game.finished||game.feedback) return;
+  const id=targetId();
+  const correct=typeof value==='number'?id===value:normalize(value)===normalize(entries[id].name);
+  game.answers.push({id,correct,chosen:typeof value==='number'?value:null});
+  game.feedback=true;
+  if(game.answers.length===game.order.length){
+    game.time=ms();
+    runningSince=null;
+    game.finished=true;
+    if(!game.review){
+      const result={ok:game.answers.filter(a=>a.correct).length,time:game.time,total:game.order.length};
+      const key=recordKey(game.config),old=records[key];
+      if(!old||result.ok>old.ok||(result.ok===old.ok&&result.time<old.time)) records[key]=result;
+    }
+  }
+  render();
+  if(!correct){
+    const {x,y}=entries[id];
+    const screenX=offsetX+x*scale, screenY=offsetY+y*scale;
+    if(screenX<20||screenX>view.clientWidth-20||screenY<25||screenY>view.clientHeight-20){
+      zoom(scale,...center(),screenX,screenY);
+    }
+  }
+  persist();
+}
+function advance(){
+  if(!playing||!game.feedback||game.finished)return;
+  game.feedback=false;
+  $('nameEntry').value='';
+  render();
+  persist();
+}
+for(const [id,entry] of entries.entries()){
+  const mask=document.createElement('div');
+  mask.className='mask';
+  Object.assign(mask.style,{left:entry.left+'px',top:entry.top+'px',width:entry.w+'px',height:entry.h+'px'});
+  map.append(mask);
+  const pin=document.createElement('button');
+  pin.type='button';
+  pin.className='pin';
+  pin.setAttribute('aria-label','Baliza '+(id+1));
+  Object.assign(pin.style,{left:entry.x+'px',top:entry.y+'px'});
+  pin.addEventListener('click',event=>{if(event.detail===0||!gestureMoved)answer(id);});
+  const spacing=Math.min(...entries.filter(other=>other!==entry).map(other=>Math.hypot(entry.x-other.x,entry.y-other.y)));
+  pin.style.setProperty('--spacing',spacing+'px');
+  pinNodes.push(pin);
+  map.append(pin);
+}
+function render(){
+  clearTimeout(feedbackTimer);
+  if(playing&&game.feedback&&!game.finished){
+    const last=game.answers.at(-1);
+    feedbackTimer=setTimeout(advance,last.correct?500:2200);
+  }
+  $('setup').hidden=playing;
+  $('game').hidden=!playing;
+  $('resume').hidden=!game;
+  if(!playing)return;
+  const id=targetId(), current=entries[id], last=game.answers.at(-1);
+  const active=!game.finished&&!game.feedback, locate=game.config.mode==='locate';
+  const ok=game.answers.filter(a=>a.correct).length;
+  $('ok').textContent='OK '+ok;
+  $('nok').textContent='NOK '+(game.answers.length-ok);
+  $('progress').textContent=game.answers.length+'/'+game.order.length+' jugadas';
+  updateClock();
+  $('question').textContent=game.finished?'Partida terminada':locate?'Localiza '+current.name:'Identifica la baliza resaltada';
+  $('msg').hidden=!game.feedback;
+  $('msg').textContent=game.feedback?(last.correct?'Correcto · ':'Fallo · Respuesta correcta: ')+entries[last.id].name:'';
+  $('msg').className=last?.correct?'ok':'nok';
+  $('review').hidden=!game.finished||ok===game.answers.length;
+  $('nameEntry').classList.toggle('wrong-answer',game.feedback&&!last.correct);
+  $('typed').hidden=locate||game.config.method!=='type'||(!active&&!game.feedback);
+  $('nameEntry').disabled=!active;
+  $('typed').querySelector('button').disabled=!active;
+  $('cards').hidden=locate||game.config.method!=='cards'||(!active&&!game.feedback);
+  if(!$('cards').hidden){
+    const solved=new Set(game.answers.filter(answer=>answer.correct).map(answer=>answer.id));
+    const names=game.order.filter(choice=>!solved.has(choice))
+      .sort((a,b)=>entries[a].name.localeCompare(entries[b].name,'es'));
+    const scroll=$('cards').scrollTop;
+    $('cards').replaceChildren(...names.map(choice=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=entries[choice].name;
+      button.disabled=!active;
+      if(game.feedback&&!last.correct&&choice===last.chosen)button.className='wrong';
+      button.onclick=()=>answer(choice);
+      return button;
+    }));
+    $('cards').scrollTop=scroll;
+  }
+  const visible=new Set(game.order);
+  for(const [index,pin] of pinNodes.entries()){
+    const target=active&&!locate&&index===id;
+    const right=game.feedback&&index===last.id;
+    const wrong=game.feedback&&!last.correct&&index===last.chosen&&index!==last.id;
+    pin.hidden=!visible.has(index)||(!locate&&!target&&!right&&!wrong);
+    pin.className='pin'+(target?' target':right?(last.correct?' right':' correction'):wrong&&locate?' wrong':'');
+    const enabled=active&&locate&&visible.has(index);
+    pin.tabIndex=enabled?0:-1;
+    pin.setAttribute('aria-disabled',String(!enabled));
+  }
+  const best=records[recordKey(game.config)];
+  $('record').textContent=best?'Mejor marca personal · '+best.ok+'/'+best.total+' aciertos · '+formatTime(best.time):'';
+}
+function position(){
+  for(const axis of ['x','y']){
+    const size=axis==='x'?view.clientWidth:view.clientHeight;
+    const span=(axis==='x'?1149:829)*scale;
+    const offset=axis==='x'?offsetX:offsetY;
+    const bounded=size>=span?(size-span)/2:Math.max(size-span,Math.min(0,offset));
+    if(axis==='x') offsetX=bounded; else offsetY=bounded;
+  }
+  map.style.transform='translate('+offsetX+'px,'+offsetY+'px) scale('+scale+')';
+  map.style.setProperty('--scale',scale);
+  map.style.setProperty('--point',Math.max(8,Math.min(19/scale,22))+'px');
+}
+function fit(){
+  if(!playing||!view.clientWidth)return;
+  minScale=Math.min(view.clientWidth/1149,view.clientHeight/829);
+  scale=minScale;
+  offsetX=0; offsetY=0;
+  hasFit=true;
+  position();
+}
+function zoom(next,x,y,sourceX=x,sourceY=y){
+  next=Math.min(Math.max(minScale*7,2),Math.max(minScale,next));
+  const ratio=next/scale;
+  offsetX=x-(sourceX-offsetX)*ratio;
+  offsetY=y-(sourceY-offsetY)*ratio;
+  scale=next;
+  position();
+}
+let gestureMoved=false;
+const pointers=new Map();
+const center=()=>[view.clientWidth/2,view.clientHeight/2];
+const local=event=>{
+  const bounds=view.getBoundingClientRect();
+  return {x:event.clientX-bounds.left,y:event.clientY-bounds.top};
+};
+view.addEventListener('pointerdown',event=>{
+  if(event.button!==0||pointers.size>=2)return;
+  if(!pointers.size)gestureMoved=false;
+  else gestureMoved=true;
+  const point=local(event);
+  pointers.set(event.pointerId,{...point,start:point});
+});
+view.addEventListener('pointermove',event=>{
+  const prev=pointers.get(event.pointerId);
+  if(!prev)return;
+  const point=local(event);
+  if(!gestureMoved&&Math.hypot(point.x-prev.start.x,point.y-prev.start.y)<6)return;
+  gestureMoved=true;
+  view.setPointerCapture(event.pointerId);
+  pointers.set(event.pointerId,{...point,start:prev.start});
+  if(pointers.size===1){
+    offsetX+=point.x-prev.x;
+    offsetY+=point.y-prev.y;
+    position();
+    return;
+  }
+  const other=[...pointers].find(([id])=>id!==event.pointerId)[1];
+  const oldDistance=Math.hypot(prev.x-other.x,prev.y-other.y);
+  const distance=Math.hypot(point.x-other.x,point.y-other.y);
+  if(oldDistance>0)zoom(scale*distance/oldDistance,(point.x+other.x)/2,(point.y+other.y)/2,(prev.x+other.x)/2,(prev.y+other.y)/2);
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  window.addEventListener(type,event=>pointers.delete(event.pointerId));
+}
+view.addEventListener('wheel',event=>{
+  event.preventDefault();
+  const point=local(event);
+  zoom(scale*Math.exp(-event.deltaY*0.002),point.x,point.y);
+},{passive:false});
+$('plus').onclick=()=>zoom(scale*1.5,...center());
+$('minus').onclick=()=>zoom(scale/1.5,...center());
+$('fit').onclick=fit;
+$('restart').onclick=()=>{ $('nameEntry').value=''; start(game.config); };
+$('review').onclick=()=>start(game.config,game.answers.filter(a=>!a.correct).map(a=>a.id),true);
+$('typed').onsubmit=event=>{event.preventDefault(); const value=$('nameEntry').value; if(normalize(value))answer(value);};
+$('options').onclick=()=>{playing=false;clockState();render();persist();};
+$('resume').onclick=()=>{playing=true;clockState();render();fit();persist();};
+for(const name of ['group','mode','method'])$(name).value=prefs[name];
+$('mode').onchange=()=>$('methodLabel').hidden=$('mode').value!=='identify';
+$('mode').onchange();
+$('settings').onsubmit=event=>{
+  event.preventDefault();
+  prefs={group:$('group').value,mode:$('mode').value,method:$('method').value};
+  $('nameEntry').value='';
+  start(prefs);
+};
+document.addEventListener('visibilitychange',()=>{clockState();persist();});
+window.addEventListener('pagehide',()=>{if(runningSince!==null){game.time=ms();runningSince=null;}persist();});
+window.addEventListener('pageshow',clockState);
+window.addEventListener('resize',()=>{
+  if(!playing)return;
+  if(!hasFit||scale===minScale){fit();return;}
+  minScale=Math.min(view.clientWidth/1149,view.clientHeight/829);
+  if(scale<minScale)fit();else position();
+});
+setInterval(()=>{if(runningSince!==null){updateClock();persist();}},1000);
+clockState();
+render();
+if(playing)fit();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61add499dbf6d3e',t:'MTc5NTg4NDU1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61add499dbf6d3e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" src="./Balizas de la ría de Vigo_files/saved_resource.html"></iframe></body></html>
