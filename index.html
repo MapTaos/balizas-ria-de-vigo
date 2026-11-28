@@ -48,6 +48,22 @@
   #record { margin: 4px 0 0; }
   #record:empty { display: none; }
 }
+.pin.target {
+  z-index: 5;
+}
+
+.pin.target::after {
+  content: "⬇";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  font-size: calc(36px / var(--scale, 1));
+  line-height: 1;
+  color: #ffe04b;
+  -webkit-text-stroke: calc(1.5px / var(--scale, 1)) #172c32;
+  pointer-events: none;
+}
 </style>
 </head><body><main>
 <h1>Balizas de la ría de Vigo</h1>
