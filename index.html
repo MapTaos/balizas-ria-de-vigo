@@ -142,6 +142,7 @@ function advance(){
   render();
   persist();
 }
+map.querySelectorAll('.pin, .mask').forEach(node => node.remove());
 for(const [id,entry] of entries.entries()){
   const mask=document.createElement('div');
   mask.className='mask';
