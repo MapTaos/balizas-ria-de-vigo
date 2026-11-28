@@ -282,7 +282,9 @@ function render(){
   $('cards').hidden=locate||game.config.method!=='cards'||(!active&&!game.feedback);
   if(!$('cards').hidden){
     const solved=new Set(game.answers.filter(answer=>answer.correct).map(answer=>answer.id));
-    const missed = new Set(game.answers.filter(a => !a.correct).map(a => a.id));
+    const missed = new Set(
+      game.answers.filter(a => !a.correct && a.chosen != null).map(a => a.chosen)
+    );
     const names = [...new Set(game.order)]
       .sort((a,b)=>entries[a].name.localeCompare(entries[b].name,'es'));
     const scroll=$('cards').scrollTop;
