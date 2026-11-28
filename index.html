@@ -238,7 +238,7 @@ function render(){
   updateClock();
   $('question').textContent=game.finished?'Partida terminada':locate?'Localiza '+current.name:'Identifica la baliza resaltada';
   $('msg').hidden=!last;
-  $('msg').textContent=!last?(last.correct?'Correcto · ':'Fallo · Respuesta correcta: ')+entries[last.id].name:'';
+  $('msg').textContent=last?(last.correct?'Correcto · ':'Fallo · Respuesta correcta: ')+entries[last.id].name:'';
   $('msg').className=last?.correct?'ok':'nok';
   $('review').hidden=!game.finished||ok===game.answers.length;
   $('nameEntry').classList.toggle('wrong-answer',game.feedback&&!last.correct);
