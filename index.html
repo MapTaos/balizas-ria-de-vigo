@@ -70,7 +70,21 @@
   color: #fff;
   opacity: 1;
 }
-
+#openHelp { margin-top: 8px; }
+#helpMap {
+  width: min(96vw, 1050px);
+  max-width: 96vw;
+  padding: 8px;
+  border: 1px solid #527077;
+  border-radius: 12px;
+  background: #182a31;
+}
+#helpViewport {
+  margin-top: 6px;
+  max-height: 75dvh;
+  overflow: auto;
+}
+#helpImage { display: block; width: 100%; max-width: none; }
   
 </style>
 </head><body><main>
@@ -83,7 +97,9 @@
 <button class="primary">Empezar</button>
 <button type="button" id="resume">Continuar partida</button>
 </form>
+<button type="button" id="openHelp">Ver mapa con nombres</button>
 </section>
+  
 <section id="game">
 <div class="panel">
 <div class="row score"><span id="ok" class="ok">OK 0</span><span id="nok" class="nok">NOK 0</span><span id="progress">0/9 jugadas</span><span id="clock" aria-label="Tiempo transcurrido">⏱ 02:18</span></div>
@@ -98,6 +114,16 @@
 </div>
 </section>
 <p id="storage" class="note" role="status" hidden="">El navegador no permite guardar esta partida. Puedes jugar mientras mantengas abierta la página.</p>
+<dialog id="helpMap" aria-label="Mapa con nombres de las balizas">
+  <div class="row">
+    <button type="button" id="helpPlus" aria-label="Ampliar mapa">+</button>
+    <button type="button" id="helpMinus" aria-label="Reducir mapa">−</button>
+    <button type="button" id="closeHelp">Volver</button>
+  </div>
+  <div id="helpViewport">
+    <img id="helpImage" alt="Mapa de la ría de Vigo con los nombres de las balizas">
+  </div>
+</dialog>
 </main>
 <script>
 'use strict';
@@ -136,7 +162,7 @@ let saved={};
 try { saved=JSON.parse(localStorage.getItem(key))||{}; } catch {}
 let game=saved.game||null, prefs=saved.prefs||{group:'pink',mode:'identify',method:'cards'};
 const records=saved.records||{};
-let playing=Boolean(game), runningSince=null, feedbackTimer;
+let playing=false, runningSince=null, feedbackTimer;
 const view=$('view'),map=$('map');
 let scale=1,minScale=1,offsetX=0,offsetY=0, hasFit=false;
 const pinNodes=[];
@@ -177,6 +203,7 @@ function start(config,ids=originalIds(config),review=false){
 const recordKey=config=>[config.group,config.mode,config.mode==='identify'?config.method:'map'].join('/');
 const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,'');
 const targetId=()=>game.order[game.answers.length-(game.feedback?1:0)];
+  
 function answer(value){
   if(!playing||game.finished||game.feedback) return;
   const id=targetId();
@@ -195,15 +222,10 @@ function answer(value){
     }
   }
   render();
-  if(!correct){
-    const {x,y}=entries[id];
-    const screenX=offsetX+x*scale, screenY=offsetY+y*scale;
-    if(screenX<20||screenX>view.clientWidth-20||screenY<25||screenY>view.clientHeight-20){
-      zoom(scale,...center(),screenX,screenY);
-    }
-  }
+  
   persist();
 }
+  
 function advance(){
   if(!playing||!game.feedback||game.finished)return;
   game.feedback=false;
@@ -247,8 +269,10 @@ function render(){
   $('progress').textContent = ok + '/' + total + ' acertadas';
   updateClock();
   $('question').textContent=game.finished?'Partida terminada':locate?'Localiza '+current.name:'Identifica la baliza resaltada';
-  $('msg').hidden=!last;
-  $('msg').textContent=last?(last.correct?'Correcto · ':'Fallo · Respuesta correcta: ')+entries[last.id].name:'';
+  $('msg').hidden = !game.feedback;
+  $('msg').textContent = game.feedback && last
+  ? (last.correct ? 'Correcto · ' : 'Fallo · Respuesta correcta: ') + entries[last.id].name
+  : '';
   $('msg').className=last?.correct?'ok':'nok';
   $('review').hidden=!game.finished||ok===game.answers.length;
   $('nameEntry').classList.toggle('wrong-answer',game.feedback&&!last.correct);
@@ -278,7 +302,7 @@ function render(){
   const visible=new Set(game.order);
   for(const [index,pin] of pinNodes.entries()){
     const target=active&&!locate&&index===id;
-    const right=game.feedback&&index===last.id;
+    const right = game.feedback && last.correct && index === last.id;
     const wrong=game.feedback&&!last.correct&&index===last.chosen&&index!==last.id;
     pin.hidden=!visible.has(index)||(!locate&&!target&&!right&&!wrong);
     pin.className='pin'+(target?' target':right?(last.correct?' right':' correction'):wrong&&locate?' wrong':'');
@@ -364,7 +388,7 @@ $('fit').onclick=fit;
 $('restart').onclick=()=>{ $('nameEntry').value=''; start(game.config); };
 $('review').onclick=()=>start(game.config,game.answers.filter(a=>!a.correct).map(a=>a.id),true);
 $('typed').onsubmit=event=>{event.preventDefault(); const value=$('nameEntry').value; if(normalize(value))answer(value);};
-$('options').onclick=()=>{playing=false;clockState();render();persist();};
+
 $('resume').onclick=()=>{playing=true;clockState();render();fit();persist();};
 for(const name of ['group','mode','method'])$(name).value=prefs[name];
 $('mode').onchange=()=>$('methodLabel').hidden=$('mode').value!=='identify';
@@ -385,6 +409,62 @@ window.addEventListener('resize',()=>{
   if(scale<minScale)fit();else position();
 });
 setInterval(()=>{if(runningSince!==null){updateClock();persist();}},1000);
+
+  const helpDialog = $('helpMap');
+const helpImage = $('helpImage');
+let helpZoom = 1;
+
+function openAppScreen(screen) {
+  if (history.state?.balizas !== screen) {
+    history.pushState({ balizas: screen }, '');
+  }
+}
+
+history.replaceState({ balizas: 'setup' }, '');
+$('settings').addEventListener('submit', () => openAppScreen('game'));
+$('resume').addEventListener('click', () => openAppScreen('game'));
+$('options').onclick = () => history.back();
+
+$('openHelp').onclick = () => {
+  helpImage.src = map.querySelector('img').src;
+  helpZoom = 1;
+  helpImage.style.width = '100%';
+  $('helpViewport').scrollTo(0, 0);
+  helpDialog.showModal();
+  openAppScreen('help');
+};
+
+$('helpPlus').onclick = () => {
+  helpZoom = Math.min(5, helpZoom * 1.4);
+  helpImage.style.width = (helpZoom * 100) + '%';
+};
+
+$('helpMinus').onclick = () => {
+  helpZoom = Math.max(1, helpZoom / 1.4);
+  helpImage.style.width = (helpZoom * 100) + '%';
+};
+
+$('closeHelp').onclick = () => history.back();
+helpDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  history.back();
+});
+
+window.addEventListener('popstate', event => {
+  const screen = event.state?.balizas;
+  if (screen === 'help') {
+    if (!helpDialog.open) helpDialog.showModal();
+  } else if (helpDialog.open) {
+    helpDialog.close();
+  }
+
+  playing = screen === 'game' && Boolean(game);
+  clockState();
+  render();
+  if (playing) fit();
+  persist();
+});
+  
 clockState();
 render();
 if(playing)fit();
